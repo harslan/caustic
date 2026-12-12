@@ -1,0 +1,18 @@
+{
+  "name": "caustic",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CAUSTIC — Pure-code, zero-asset, 60fps Three.js + WebGL2 interactive optical caustic lens forge",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

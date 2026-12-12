@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAUSTIC — Interactive Optical Caustic Lens Forge</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="viewport"></div>
+
+    <!-- Top-left minimal optical-lab telemetry badge -->
+    <header id="hud-brand" class="hud-element">
+      <div class="brand-row">
+        <span class="brand-dot"></span>
+        <h1>CAUSTIC</h1>
+        <span class="brand-tag">OPTICAL FORGE</span>
+      </div>
+      <div class="telemetry-row">
+        <span id="stat-photons">196.6K PHOTONS</span>
+        <span class="sep">·</span>
+        <span id="stat-fps">60 FPS</span>
+        <span class="sep">·</span>
+        <span id="stat-solve">180 SOR</span>
+      </div>
+    </header>
+
+    <!-- Bottom-left subtle shortcut hint & Auto Demo timeline banner -->
+    <div id="hud-footer" class="hud-element">
+      <div id="demo-status" class="demo-status hidden">
+        <span class="demo-pulse"></span>
+        <span id="demo-phase-label">OFF-AXIS ORBIT</span>
+        <span id="demo-clock">0.0s / 15.0s</span>
+        <div class="demo-bar-track"><div id="demo-bar-fill"></div></div>
+      </div>
+      <div class="hint-row">
+        <span>DRAG TO ORBIT</span>
+        <span class="sep">·</span>
+        <span>SCROLL TO ZOOM</span>
+        <span class="sep">·</span>
+        <span>PRESS <kbd>H</kbd> TO HIDE HUD</span>
+      </div>
+    </div>
+
+    <!-- Right-hand minimal dark optical-lab HUD -->
+    <aside id="hud-panel" class="hud-element">
+      <section class="hud-section">
+        <div class="section-label">TARGET OPTICS</div>
+        <div class="preset-grid" id="preset-buttons">
+          <button class="pill-btn active" data-preset="TEXT">TEXT</button>
+          <button class="pill-btn" data-preset="EYE">EYE</button>
+          <button class="pill-btn" data-preset="ECLIPSE">ECLIPSE</button>
+          <button class="pill-btn" data-preset="SPIRAL">SPIRAL</button>
+          <button class="pill-btn" data-preset="DRAW">DRAW</button>
+        </div>
+
+        <div id="text-input-wrap" class="input-wrap">
+          <input
+            id="target-word"
+            type="text"
+            value="LIGHT"
+            maxlength="16"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="TYPE TARGET..."
+            aria-label="Target Word"
+          />
+          <span class="input-badge">LIVE</span>
+        </div>
+
+        <div id="draw-wrap" class="draw-wrap hidden">
+          <div class="draw-canvas-shell">
+            <canvas id="draw-canvas" width="128" height="128"></canvas>
+          </div>
+          <div class="draw-toolbar">
+            <span class="draw-hint">PAINT LIGHT PATTERN</span>
+            <button id="btn-draw-clear" class="mini-btn" type="button">CLEAR</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="hud-section">
+        <div class="section-label">CRYSTAL MATERIAL (IOR)</div>
+        <div class="material-grid" id="material-buttons">
+          <button class="mat-btn" data-mat="WATER">
+            <span class="mat-name">WATER</span>
+            <span class="mat-ior">1.33</span>
+          </button>
+          <button class="mat-btn active" data-mat="GLASS">
+            <span class="mat-name">GLASS</span>
+            <span class="mat-ior">1.52</span>
+          </button>
+          <button class="mat-btn" data-mat="SAPPHIRE">
+            <span class="mat-name">SAPPHIRE</span>
+            <span class="mat-ior">1.77</span>
+          </button>
+          <button class="mat-btn" data-mat="DIAMOND">
+            <span class="mat-name">DIAMOND</span>
+            <span class="mat-ior">2.42</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="hud-section sliders-section">
+        <div class="section-label">OPTICAL BENCH</div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="slider-angle">Light Angle</label>
+            <span id="val-angle" class="slider-val">0.0°</span>
+          </div>
+          <input id="slider-angle" type="range" min="-35" max="35" step="0.1" value="0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="slider-height">Focal Height</label>
+            <span id="val-height" class="slider-val">2.60</span>
+          </div>
+          <input id="slider-height" type="range" min="1.2" max="4.2" step="0.01" value="2.6" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="slider-dispersion">Dispersion</label>
+            <span id="val-dispersion" class="slider-val">1.00</span>
+          </div>
+          <input id="slider-dispersion" type="range" min="0" max="2.4" step="0.01" value="1.0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="slider-relief">Relief Depth</label>
+            <span id="val-relief" class="slider-val">1.00</span>
+          </div>
+          <input id="slider-relief" type="range" min="0.2" max="1.8" step="0.01" value="1.0" />
+        </div>
+      </section>
+
+      <section class="hud-section actions-section">
+        <button id="btn-rays" class="action-btn" type="button">
+          <span class="action-indicator"></span>
+          <span>RAY BUNDLE</span>
+        </button>
+        <button id="btn-demo" class="action-btn demo-btn" type="button">
+          <span class="action-indicator"></span>
+          <span id="btn-demo-text">AUTO DEMO</span>
+        </button>
+      </section>
+    </aside>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
